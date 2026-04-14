@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+body {
+  margin: 0;
+  background: pink;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+#startBtn {
+  padding: 15px 25px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+
+#screen {
+  display: none;
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+canvas {
+  background: #ffb6c1;
+}
+
+#text {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Press me 💗</button>
+
+<div id="screen">
+  <canvas id="canvas"></canvas>
+  <div id="text"></div>
+</div>
+
+<script>
+const btn = document.getElementById("startBtn");
+const screen = document.getElementById("screen");
+const textDiv = document.getElementById("text");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 320;
+canvas.height = 320;
+
+// 🐰 Better pixel rabbit
+function drawRabbit(x, y, size) {
+  ctx.fillStyle = "white";
+
+  // head
+  ctx.fillRect(x, y, size, size);
+
+  // ears
+  ctx.fillRect(x, y - size, size/2, size);
+  ctx.fillRect(x + size/2, y - size, size/2, size);
+
+  // eyes
+  ctx.fillStyle = "black";
+  ctx.fillRect(x + size*0.2, y + size*0.3, 2, 2);
+  ctx.fillRect(x + size*0.6, y + size*0.3, 2, 2);
+
+  // nose
+  ctx.fillStyle = "pink";
+  ctx.fillRect(x + size*0.45, y + size*0.5, 2, 2);
+}
+
+// 💬 Message
+const messages = [
+"Every day comes with challenges,",
+"but my love for you is constant.",
+"Thank you for being a reason to smile.",
+"I can't explain my love for you,",
+"but I feel how strong it is inside me.",
+"Seeing you around me is a blessing",
+"I will always appreciate.",
+"I love you, baby 💗"
+];
+
+btn.onclick = () => {
+  btn.style.display = "none";
+  screen.style.display = "block";
+
+  // draw MANY rabbits 🐰
+  for (let i = 0; i < 30; i++) {
+    drawRabbit(
+      Math.random() * 300,
+      Math.random() * 300,
+      12
+    );
+  }
+
+  // show text slowly
+  let i = 0;
+  let interval = setInterval(() => {
+    textDiv.innerText = messages[i];
+    i++;
+
+    if (i >= messages.length) {
+      clearInterval(interval);
+    }
+  }, 2000);
+};
+</script>
+
+</body>
+</html>
